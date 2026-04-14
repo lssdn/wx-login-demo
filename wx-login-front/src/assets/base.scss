@@ -1,0 +1,142 @@
+//公共样式
+//定义的变量
+:root {
+  --text1: #9499a0;
+  --text2: #61666d;
+  --icon: #9499a0;
+  --text_link: #409eff;
+  --blue: #007fff;
+  --tag: #7bcdef;
+  --pink: #ff6699;
+  --link: #007fff;
+}
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body {
+  padding-top: 60px;
+  background: rgb(243, 243, 243);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.row-op-panel {
+  a {
+    text-decoration: none;
+    color: var(--blue);
+    margin-right: 8px;
+  }
+
+  a:last-child {
+    margin-right: 0;
+  }
+
+  .not-allow {
+    cursor: not-allowed;
+    color: #ddd;
+    text-decoration: none;
+  }
+}
+
+.table-data-card {
+  margin-top: 10px;
+
+  .el-card__body {
+    padding: 10px;
+  }
+}
+.top-panel {
+  margin-top: -10px;
+  margin-left: -10px;
+  margin-right: -10px;
+  padding: 10px 0 10px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  background: #f3f3f3;
+  .el-card {
+    width: 100%;
+    margin-right: 10px;
+  }
+  .el-card__body {
+    padding: 15px;
+  }
+  .el-from-item {
+    margin-bottom: 0;
+  }
+}
+// 在移动设备上，背景图片不固定，允许滚动
+@media only screen and (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
+}
+.a-link {
+  color: var(--link);
+  text-decoration: none;
+  cursor: pointer;
+}
+.tag {
+  margin-right: 5px;
+  padding: 0 5px;
+  font-size: 12px;
+  border-radius: 3px;
+  font-weight: normal;
+}
+.tag-no-audit {
+  color: var(--text2);
+  border: 1px solid var(--text2);
+}
+.el-form-item {
+  align-items: center;
+}
+:focus {
+  outline: 0;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(239, 239, 239);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bfbfbf;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #bfbfbf;
+}
+
+::-webkit-scrollbar-corner {
+  background: #bfbfbf;
+}
+//全局的泡泡样式
+.sub-board-list {
+  display: flex;
+  flex-wrap: wrap;
+  .sub-menu-item {
+    padding: 0 20px;
+    border-radius: 20px;
+    margin-right: 10px;
+    margin-top: 10px;
+    background: rgb(239, 239, 239);
+    border: 1px solid #ddd;
+    color: rgb(119, 118, 118);
+    cursor: pointer;
+  }
+  .active {
+    color: var(--link);
+  }
+  .sub-menu-item:hover {
+    color: var(--link);
+  }
+}

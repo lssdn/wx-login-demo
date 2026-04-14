@@ -1,0 +1,11 @@
+package com.mapler.entity.query;
+
+import lombok.Data;
+
+@Data
+public class BaseQuery {
+    private SimplePage simplePage;
+    private Integer pageNo;
+    private Integer pageSize;
+    private String orderBy;
+}
