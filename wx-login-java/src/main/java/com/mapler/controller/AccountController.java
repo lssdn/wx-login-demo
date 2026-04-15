@@ -4,7 +4,9 @@ import com.mapler.entity.config.AppConfig;
 import com.mapler.entity.constants.Constants;
 import com.mapler.entity.dto.QrCodeDto;
 import com.mapler.entity.dto.SessionWebUserDto;
+import com.mapler.entity.enums.ResponseCodeEnum;
 import com.mapler.entity.vo.ResponseVO;
+import com.mapler.exception.BusinessException;
 import com.mapler.redis.RedisComponent;
 import com.mapler.service.UserInfoService;
 import lombok.extern.slf4j.Slf4j;
@@ -60,7 +62,10 @@ public class AccountController extends ABaseController {
             HttpHeaders headers = new HttpHeaders();
             headers.setLocation(redirectUri);
             QrCodeDto cacheWxLoginState = redisComponent.getCacheWxLoginQrCode(state);
-            if (cacheWxLoginState != null && Constants.WX_LOGIN_QRCODE_STATUS_AUTHORIZED.equals(cacheWxLoginState.getStatus())) {
+            if (null == cacheWxLoginState) {
+                throw new BusinessException(ResponseCodeEnum.CODE_901);
+            }
+            if (Constants.WX_LOGIN_QRCODE_STATUS_AUTHORIZED.equals(cacheWxLoginState.getStatus())) {
                 return new ResponseEntity<>(headers, HttpStatus.FOUND);//已经完成授权
             }
             userInfoService.oauthCallback(code, state);
